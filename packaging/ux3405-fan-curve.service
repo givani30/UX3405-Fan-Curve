@@ -1,0 +1,13 @@
+[Unit]
+Description=ASUS UX3405MA configurable performance fan curve
+After=systemd-modules-load.service
+ConditionPathExists=/sys/firmware/acpi/platform_profile
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 -u /usr/local/lib/ux3405-fan-curve/fancontrol.py --installed --config /etc/ux3405-fan-curve.toml
+Restart=no
+TimeoutStopSec=90
+
+[Install]
+WantedBy=multi-user.target

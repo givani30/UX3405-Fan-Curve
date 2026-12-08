@@ -1,0 +1,22 @@
+# Active only in performance mode. Quiet/balanced remain stock.
+# Firmware sensor temperature (C), requested fan speed (RPM).
+# Exactly 12 points; temperatures strictly increase and RPM never decreases.
+# Accepted offline-validation limits: 30..80 C and 1750..6200 RPM. Arbitrary
+# edited curves are not hardware-verified.
+# Performance edits must request cooling at least as early and strongly as stock.
+# The stock falling hysteresis and auxiliary sensor policy remain in effect.
+[performance]
+points = [
+    [42, 1750],
+    [45, 2000],
+    [50, 2500],
+    [55, 2700],
+    [58, 2900],
+    [61, 3100],
+    [64, 3400],
+    [67, 3700],
+    [71, 4000],
+    [73, 5500],
+    [75, 6000],
+    [80, 6200],
+]
